@@ -1,0 +1,1 @@
+Unity localization CSV sample. This demonstrates a text-based table only; it is not a binary Unity asset bundle.

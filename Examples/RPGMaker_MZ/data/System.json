@@ -1,0 +1,8 @@
+{
+  "gameTitle": "The Forgotten Kingdom",
+  "currencyUnit": "Gold",
+  "terms": {
+    "basic": ["Level", "HP", "MP", "Attack", "Defense"],
+    "commands": ["Fight", "Escape", "Attack", "Guard"]
+  }
+}

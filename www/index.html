@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Game AI Việt Hóa — Portable Pro 1.3.8</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GV</div>
+        <div><div class="brand-name">GAME AI</div><div class="brand-sub">VIỆT HÓA STUDIO</div></div>
+      </div>
+      <div class="workspace-pill"><span class="live-dot"></span> PORTABLE WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="workspace"><span class="nav-icon">▦</span> Không gian dịch</button>
+        <button class="nav-item" data-view="providers"><span class="nav-icon">◈</span> Nhà cung cấp AI</button>
+        <button class="nav-item" data-view="glossary"><span class="nav-icon">▤</span> Tri thức dự án</button>
+        <button class="nav-item" data-view="review"><span class="nav-icon">⇄</span> Biên tập song ngữ</button>
+        <button class="nav-item" data-view="guide"><span class="nav-icon">ⓘ</span> Hướng dẫn & engine</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><div class="local-icon">⌂</div><div><b>Xử lý cục bộ</b><small>API key không được ghi vào ZIP</small></div></div>
+        <div class="version">VERSION 1.3.8 · WINDOWS x64</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">LOCALIZATION WORKSPACE / VIETNAM</div><h1 id="page-title">Không gian dịch</h1></div>
+        <div class="top-actions"><span class="secure-label"><span class="live-dot"></span> LOCALHOST SECURE SESSION</span><button class="btn btn-ghost" id="help-top">Trợ giúp</button></div>
+      </header>
+
+      <section class="view active" id="view-workspace">
+        <div class="hero-row">
+          <div><div class="hero-kicker">ENGLISH / 日本語 <span>→</span> TIẾNG VIỆT</div><h2>Việt hóa game bằng AI,<br><em>giữ nguyên cấu trúc gốc.</em></h2><p>Quét thư mục game, nhận diện tệp ngôn ngữ, dịch theo ngữ cảnh và xuất gói Việt hóa riêng.</p></div>
+          <div class="hero-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-core">文<span>→</span>VI</div><div class="float-chip chip-one">JSON</div><div class="float-chip chip-two">UNITY</div><div class="float-chip chip-three">RPGM</div></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">ENGINE NHẬN DIỆN</div><div class="stat-value" id="stat-engine">Chưa quét</div><div class="stat-foot">Tự nhận diện từ cấu trúc thư mục</div></div>
+          <div class="stat-card"><div class="stat-label">TỆP CÓ THỂ XỬ LÝ</div><div class="stat-value" id="stat-files">0</div><div class="stat-foot">Tệp văn bản phù hợp</div></div>
+          <div class="stat-card"><div class="stat-label">TÀI NGUYÊN NHỊ PHÂN</div><div class="stat-value" id="stat-binary">0</div><div class="stat-foot">Cần extractor chuyên dụng</div></div>
+          <div class="stat-card"><div class="stat-label">CHUỖI ĐÃ DỊCH</div><div class="stat-value" id="stat-strings">0</div><div class="stat-foot">Đã dịch / phục hồi từ checkpoint</div></div>
+          <div class="stat-card"><div class="stat-label">CẢNH BÁO NGỮ NGHĨA</div><div class="stat-value" id="stat-qa">0</div><div class="stat-foot">Số liệu / phủ định / thuật ngữ</div></div>
+        </div>
+
+        <div class="work-grid">
+          <section class="panel file-panel">
+            <div class="panel-head"><div><div class="section-index">01 / GAME FILE DISCOVERY</div><h3>Tìm tệp ngôn ngữ game</h3><p>Chọn thư mục gốc. Ứng dụng chỉ đọc file nguồn, không ghi đè game.</p></div><span class="step-number">01</span></div>
+            <div class="drop-zone" id="drop-zone"><div class="folder-glyph">▱</div><b>Chọn thư mục game để quét</b><span>Có thể kéo-thả tệp văn bản vào đây để kiểm tra nhanh</span><label class="btn btn-primary" for="folder-input">Chọn thư mục game</label><input id="folder-input" type="file" webkitdirectory directory multiple hidden></div>
+            <div class="file-toolbar"><div class="toolbar-left"><span id="scan-summary">Chưa có dữ liệu quét</span><input id="file-search" class="field file-search" type="search" placeholder="Lọc theo tên / đường dẫn..." autocomplete="off"></div><div class="toolbar-right"><button class="btn btn-small btn-ghost" id="select-all">Chọn tất cả</button><button class="btn btn-small btn-ghost" id="clear-selection">Bỏ chọn</button><button class="btn btn-small btn-ghost" id="clear-progress">Xóa checkpoint</button></div></div>
+            <div class="table-wrap"><table><thead><tr><th class="check-col"></th><th>TÊN / ĐƯỜNG DẪN</th><th>ĐỊNH DẠNG</th><th>PHÂN LOẠI</th><th>TRẠNG THÁI</th></tr></thead><tbody id="file-list"><tr class="empty-row"><td colspan="5">Chưa chọn thư mục game.</td></tr></tbody></table></div>
+            <div class="binary-note" id="binary-note" hidden></div><div class="checkpoint-note" id="checkpoint-note">Checkpoint tự lưu trong trình duyệt này sau mỗi tệp hoàn tất. Chỉ khôi phục khi SHA-256 tệp nguồn và toàn bộ cấu hình dịch vẫn khớp; thay model hoặc thuật ngữ sẽ loại kết quả cũ khỏi gói xuất.</div>
+          </section>
+
+          <section class="panel config-panel">
+            <div class="panel-head"><div><div class="section-index">02 / AI TRANSLATION ENGINE</div><h3>Chọn AI · Miễn phí / Trả phí</h3><p>Phân nhóm rõ Free Tier, Trial, Local và API trả phí. Kiểm tra chi phí trước khi gửi dữ liệu.</p></div><span class="step-number">02</span></div>
+            <label class="field-label" for="provider">NHÀ CUNG CẤP</label>
+            <select class="field" id="provider">
+              <optgroup label="MIỄN PHÍ / FREE TIER / LOCAL">
+                <option value="gemini">Google Gemini · Free Tier</option>
+                <option value="openrouter">OpenRouter · Free models</option>
+                <option value="cloudflare">Cloudflare Workers AI · Free allocation</option>
+                <option value="cohere">Cohere · Trial (có giới hạn)</option>
+                <option value="ollama">Ollama · Local, miễn phí</option>
+              </optgroup>
+              <optgroup label="TRẢ PHÍ / PAID API">
+                <option value="gemini_paid">Google Gemini · Paid API</option>
+                <option value="anthropic">Anthropic Claude API · Paid</option>
+                <option value="openai">OpenAI / ChatGPT API · Paid</option>
+                <option value="xai">xAI Grok API · Paid</option>
+              </optgroup>
+            </select>
+            <div class="provider-description" id="provider-description"></div>
+            <label class="field-label" for="model">MODEL ID</label>
+            <div class="inline-field"><input class="field" id="model" list="model-options" value="gemini-3.1-flash-lite" autocomplete="off"><datalist id="model-options"></datalist><button class="btn btn-small btn-ghost" id="load-models">Tải model</button></div>
+            <div id="key-fields">
+              <label class="field-label" for="api-key">API KEY <span class="optional">(không lưu)</span></label><input class="field" id="api-key" type="password" placeholder="Dán API key tại đây" autocomplete="off">
+            </div>
+            <div id="account-fields" hidden><label class="field-label" for="account-id">CLOUDFLARE ACCOUNT ID</label><input class="field" id="account-id" autocomplete="off" placeholder="Account ID trong Cloudflare Dashboard"></div>
+            <div class="field-row"><div><label class="field-label" for="source-language">NGÔN NGỮ NGUỒN</label><select class="field" id="source-language"><option value="auto">Tự động</option><option value="English">English</option><option value="Japanese">日本語 (Japanese)</option></select></div><div><label class="field-label" for="batch-size">SỐ CHUỖI / LÔ</label><select class="field" id="batch-size"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></div></div>
+            <label class="field-label" for="translation-mode">CHẾ ĐỘ BIÊN DỊCH</label>
+            <select class="field" id="translation-mode"><option value="faithful" selected>Chuẩn xác nguyên tác · Ưu tiên độ trung thành</option><option value="literary">Văn phong tự nhiên · Giữ nguyên ý</option><option value="technical">Thuật ngữ kỹ thuật · Chính xác chuyên ngành</option></select>
+            <div class="field-row"><div><label class="field-label" id="temperature-label" for="temperature">ĐỘ SÁNG TẠO</label><select class="field" id="temperature"><option value="0.1">0.1 · Chính xác cao</option><option value="0.2" selected>0.2 · Cân bằng</option><option value="0.35">0.35 · Tự nhiên</option></select></div><div><label class="field-label" for="output-folder">THƯ MỤC XUẤT</label><input class="field" id="output-folder" value="GameVietHoa_Output" readonly></div></div>
+            <button class="btn btn-outline btn-full" id="test-ai">◉ Kiểm tra kết nối AI</button>
+            <div class="connection-status" id="connection-status"><span class="status-dot"></span> Chưa kiểm tra kết nối</div>
+            <div class="free-warning"><b>Kiểm soát chi phí</b><span>Free/Trial/Local và Paid API được phân nhóm riêng. OpenRouter Free chỉ nhận <code>:free</code> hoặc <code>openrouter/free</code>. API trả phí không tự kích hoạt; hãy tự xác nhận bảng giá.</span></div>
+            <details class="reviewer-config" id="reviewer-settings">
+              <summary><b>AI REVIEWER ĐỘC LẬP</b><span class="muted-small">Model thứ hai kiểm tra bản dịch, không tự sửa hoặc tự duyệt</span></summary>
+              <label class="toggle-line"><input type="checkbox" id="reviewer-enabled"> Tự động kiểm định bản dịch bằng reviewer riêng sau mỗi tệp / lô</label>
+              <div class="notice-panel"><b>Nguyên tắc:</b> Reviewer chỉ đưa ra nhận xét và đề xuất. Không tự ghi đè bản dịch, không tự phê duyệt Translation Memory. Cần chọn cấu hình model khác với model dịch; lượt gọi reviewer có thể phát sinh thêm chi phí/quota.</div>
+              <label class="field-label" for="reviewer-provider">NHÀ CUNG CẤP REVIEWER</label>
+              <select class="field" id="reviewer-provider">
+                <optgroup label="MIỄN PHÍ / FREE TIER / LOCAL">
+                  <option value="ollama" selected>Ollama · Local</option>
+                  <option value="gemini">Google Gemini · Free Tier</option>
+                  <option value="openrouter">OpenRouter · Free models</option>
+                  <option value="cloudflare">Cloudflare Workers AI · Free allocation</option>
+                  <option value="cohere">Cohere · Trial</option>
+                </optgroup>
+                <optgroup label="TRẢ PHÍ / PAID API">
+                  <option value="gemini_paid">Google Gemini · Paid API</option>
+                  <option value="anthropic">Anthropic Claude API · Paid</option>
+                  <option value="openai">OpenAI API · Paid</option>
+                  <option value="xai">xAI Grok API · Paid</option>
+                </optgroup>
+              </select>
+              <div class="provider-description" id="reviewer-provider-description"></div>
+              <label class="field-label" for="reviewer-model">REVIEWER MODEL ID</label>
+              <div class="inline-field"><input class="field" id="reviewer-model" list="reviewer-model-options" value="qwen2.5:7b" autocomplete="off"><datalist id="reviewer-model-options"></datalist><button class="btn btn-small btn-ghost" id="reviewer-load-models" type="button">Tải model</button></div>
+              <div id="reviewer-key-fields" hidden><label class="field-label" for="reviewer-api-key">REVIEWER API KEY <span class="optional">(chỉ dùng trong phiên)</span></label><input class="field" id="reviewer-api-key" type="password" placeholder="API key riêng cho reviewer" autocomplete="off"></div>
+              <div id="reviewer-account-fields" hidden><label class="field-label" for="reviewer-account-id">REVIEWER CLOUDFLARE ACCOUNT ID</label><input class="field" id="reviewer-account-id" autocomplete="off" placeholder="Account ID Cloudflare"></div>
+              <div class="inline-actions"><button class="btn btn-outline" id="reviewer-test-ai" type="button">Kiểm tra reviewer</button><span id="reviewer-status" class="muted-small">Reviewer chưa được bật.</span></div>
+            </details>
+          </section>
+        </div>
+
+        <div class="panel translate-panel">
+          <div class="translate-copy"><div class="section-index">03 / TRANSLATION & VALIDATION</div><h3>Thực thi Việt hóa</h3><p>Dịch theo lô, kiểm tra ID và placeholder, giữ lại chuỗi gốc khi kiểm định thất bại.</p></div>
+          <div class="translate-settings"><label><input type="checkbox" id="protect-tokens" checked> Bảo vệ biến và mã điều khiển</label><label><input type="checkbox" id="skip-translated" checked> Bỏ qua bản dịch đã có (PO)</label><label><input type="checkbox" id="skip-completed" checked> Bỏ qua tệp đã có checkpoint</label><label><input type="checkbox" id="preserve-source" checked> Giữ bản gốc trong bảng CSV</label></div>
+          <div class="translate-actions"><button class="btn btn-primary btn-large" id="start-translation" disabled>▶ BẮT ĐẦU VIỆT HÓA</button><button class="btn btn-outline btn-large" id="export-zip" disabled>↓ XUẤT ZIP VIỆT HÓA</button><button class="btn btn-ghost btn-large" id="pause-translation" hidden>Tạm dừng</button><button class="btn btn-ghost btn-large" id="cancel-translation" hidden>Hủy sau lô hiện tại</button></div>
+          <div class="progress-area"><div class="progress-head"><span id="progress-label">Sẵn sàng</span><b id="progress-percent">0%</b></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+          <div class="qa-hint" id="qa-summary">Kiểm định tự động tập trung vào số liệu, phủ định, thuật ngữ, câu có thể chưa được dịch và dấu câu. Cảnh báo là tín hiệu cần biên tập, không phải kết luận chắc chắn rằng bản dịch sai.</div>
+          <div class="log-panel"><div class="log-title">NHẬT KÝ XỬ LÝ <button id="clear-log" class="text-button">Xóa nhật ký</button></div><div id="log-output" class="log-output"><div class="log-line muted">[SYSTEM] Portable Translation Studio đã khởi động.</div></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-providers">
+        <div class="subhero"><div class="section-index">AI PROVIDERS / FREE & PAID</div><h2>Danh mục nhà cung cấp AI · Miễn phí và trả phí</h2><p>Ứng dụng kết nối trực tiếp đến API chính thức. Mỗi nhà cung cấp có hạn mức, chính sách dữ liệu và điều kiện đăng ký riêng.</p></div>
+        <div class="provider-grid">
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo gemini-logo">✦</div><span class="tag tag-green">FREE TIER</span></div><h3>Google Gemini</h3><p>Gemini 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite và 3.1 Flash-Lite hiện có giá token $0 trong Free Tier. Quota giới hạn theo dự án/khu vực; Google có thể dùng dữ liệu Free Tier để cải thiện sản phẩm. Kiểm tra lại bảng giá trước khi dùng.</p><div class="provider-model">MODEL FREE MẶC ĐỊNH <b>gemini-3.8-flash</b></div><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noreferrer">Tạo API key ↗</a><small>API pricing & limits ↗ <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">Tài liệu</a></small></article>
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo openrouter-logo">◈</div><span class="tag tag-green">FREE MODELS</span></div><h3>OpenRouter</h3><p>Cung cấp các model có giá $0. Model ID kết thúc bằng <code>:free</code> hoặc bộ định tuyến <code>openrouter/free</code>. Có giới hạn theo ngày.</p><div class="provider-model">MODEL GỢI Ý <b>openrouter/free</b></div><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noreferrer">Tạo API key ↗</a><small>Free model list ↗ <a href="https://openrouter.ai/collections/free-models" target="_blank" rel="noreferrer">Tài liệu</a></small></article>
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo cloudflare-logo">☁</div><span class="tag tag-green">FREE ALLOCATION</span></div><h3>Cloudflare Workers AI</h3><p>Workers AI có 10.000 Neurons/ngày miễn phí. Trên Workers Paid, phần vượt quota có thể tính phí; một số model cần billing riêng. Gemma 4 26B A4B hiện hỗ trợ OpenAI-compatible Chat Completions.</p><div class="provider-model">MODEL FREE <b>@cf/google/gemma-4-26b-a4b-it</b></div><a href="https://developers.cloudflare.com/workers-ai/get-started/rest-api/" target="_blank" rel="noreferrer">Tạo token & Account ID ↗</a><small>Pricing ↗ <a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" target="_blank" rel="noreferrer">Tài liệu</a></small></article>
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo cohere-logo">C</div><span class="tag tag-blue">TRIAL KEY</span></div><h3>Cohere</h3><p>Trial key miễn phí cho thử nghiệm: tối đa 1.000 API calls/tháng; Chat Command A+ có giới hạn 20 requests/phút/model. Không dùng cho production hoặc mục đích thương mại.</p><div class="provider-model">MODEL FREE <b>command-a-plus-05-2026</b></div><a href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noreferrer">Tạo trial key ↗</a><small>Rate limits ↗ <a href="https://docs.cohere.com/docs/rate-limits" target="_blank" rel="noreferrer">Tài liệu</a></small></article>
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo ollama-logo">◎</div><span class="tag tag-purple">LOCAL FREE</span></div><h3>Ollama</h3><p>Chạy model đã tải trên máy; không mất phí API và không gửi nội dung lên dịch vụ cloud. Tốc độ phụ thuộc RAM/VRAM.</p><div class="provider-model">MODEL GỢI Ý <b>qwen2.5:7b</b></div><a href="https://ollama.com/download" target="_blank" rel="noreferrer">Cài Ollama ↗</a><small>API docs ↗ <a href="https://github.com/ollama/ollama/blob/main/docs/api.md" target="_blank" rel="noreferrer">Tài liệu</a></small></article>
+        </div>
+        <h3 class="catalog-heading">API trả phí · Chỉ sử dụng khi người dùng chủ động chọn</h3>
+        <div class="provider-grid">
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo gemini-logo">✦</div><span class="tag tag-yellow">PAID API</span></div><h3>Google Gemini Paid</h3><p>Chọn model thương mại của Gemini. Chi phí phụ thuộc model, token đầu vào/đầu ra và trạng thái billing.</p><div class="provider-model">MODEL MẶC ĐỊNH <b>gemini-3.1-pro-preview</b></div><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">Bảng giá chính thức ↗</a></article>
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo" style="background:#292b34;color:#ddd">A</div><span class="tag tag-yellow">PAID API</span></div><h3>Anthropic Claude</h3><p>Claude Sonnet 5.5: khoảng 2 USD/1M token đầu vào và 10 USD/1M token đầu ra tại thời điểm đối chiếu. API billing tách biệt gói Claude trên web.</p><div class="provider-model">MODEL MẶC ĐỊNH <b>claude-sonnet-5-5</b></div><a href="https://console.anthropic.com/" target="_blank" rel="noreferrer">Anthropic Console ↗</a></article>
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo" style="background:#24352d;color:#a9e8bd">◎</div><span class="tag tag-yellow">PAID API</span></div><h3>OpenAI / ChatGPT API</h3><p>GPT-6.2 Sol: khoảng 2 USD/1M token đầu vào và 10 USD/1M token đầu ra. Dùng Responses API và store=false. ChatGPT Plus không bao gồm chi phí API.</p><div class="provider-model">MODEL MẶC ĐỊNH <b>gpt-6.2-sol</b></div><a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">OpenAI API keys ↗</a></article>
+          <article class="provider-card"><div class="provider-top"><div class="provider-logo" style="background:#3a2925;color:#f2ad92">x</div><span class="tag tag-yellow">PAID API</span></div><h3>xAI Grok</h3><p>Grok 4.7: khoảng 2 USD/1M token đầu vào và 6 USD/1M token đầu ra. Dùng Responses API; kiểm tra giá usage trong tài khoản trước khi chạy.</p><div class="provider-model">MODEL MẶC ĐỊNH <b>grok-4.7</b></div><a href="https://console.x.ai/" target="_blank" rel="noreferrer">xAI Console ↗</a></article>
+        </div>
+        <div class="notice-panel"><b>Giá tham khảo ngày 26/11/2026, không phải báo giá cố định.</b> Giá, quota, khu vực và quyền truy cập có thể thay đổi; hãy kiểm tra bảng giá chính thức trước khi dùng. <b>Kiểm soát chi phí:</b> nhóm miễn phí và trả phí được tách riêng. Nhóm trả phí chỉ chạy khi người dùng tự chọn provider, nhập API key và xác nhận chi phí. Ứng dụng không thể kiểm tra chính xác billing/credit của tài khoản từ phía client.</div>
+      </section>
+
+      <section class="view" id="view-glossary">
+        <div class="subhero"><div class="section-index">PROJECT KNOWLEDGE / CONTEXT INTELLIGENCE</div><h2>Tri thức dự án & quy tắc bản địa hóa</h2><p>Thông tin ở đây được đưa vào prompt dịch và chữ ký checkpoint. Khi thay đổi tri thức, ứng dụng yêu cầu dịch lại các tệp chịu ảnh hưởng.</p></div>
+        <div class="panel glossary-panel knowledge-panel">
+          <div class="panel-head"><div><h3>1. Termbase · Bảng thuật ngữ</h3><p>Mỗi dòng theo cấu trúc: thuật ngữ nguồn = bản dịch chuẩn. Tránh khai báo trùng.</p></div><button class="btn btn-small btn-ghost" id="load-sample-glossary">Nạp ví dụ</button></div>
+          <textarea id="glossary" class="textarea termbase-area" spellcheck="false" placeholder="Potion = Bình thuốc&#10;Guild = Công hội&#10;Quest = Nhiệm vụ"></textarea>
+          <div class="knowledge-section-head"><div><h3>1.1. Protected Names & Terms · Tên riêng / thuật ngữ bất biến</h3><p>Mỗi dòng một tên hoặc thuật ngữ phải giữ nguyên đúng chính tả trong bản dịch. Tên trong Character Bible cũng được tự động bảo vệ khi xuất hiện ở nguyên tác.</p></div></div>
+          <textarea id="protected-terms" class="textarea context-area" spellcheck="false" placeholder="Olivia&#10;Luca&#10;Aetherium Core&#10;Tên tổ chức / kỹ năng / địa danh phải giữ nguyên..."></textarea>
+          <div class="qa-hint">Quy tắc: Termbase dùng cho thuật ngữ có bản dịch chuẩn; Protected Terms dùng cho tên riêng / thuật ngữ phải giữ nguyên nguyên dạng. Không đưa cả hai loại vào cùng một danh sách. Nếu một tên được phép phiên âm hoặc Việt hóa, hãy khai báo trong Termbase thay vì Protected Terms.</div>
+          <div class="field-label">QUY TẮC NGÔN NGỮ / XƯNG HÔ CHUNG</div>
+          <textarea id="context-notes" class="textarea context-area" placeholder="Ví dụ: Bối cảnh cổ trang. Không dùng đại từ hiện đại trong lời thoại hoàng gia. Không tự suy diễn giới tính khi chưa có căn cứ."></textarea>
+          <div class="knowledge-grid">
+            <div><div class="field-label">TỔNG QUAN CỐT TRUYỆN / THẾ GIỚI</div><textarea id="story-context" class="textarea context-area" placeholder="Mô tả thế giới, thời đại, phe phái, hệ thống sức mạnh và những sự kiện đã xác nhận..."></textarea></div>
+            <div><div class="field-label">BỐI CẢNH CHƯƠNG / CẢNH ĐANG DỊCH</div><textarea id="scene-context" class="textarea context-area" placeholder="Tóm tắt cảnh hiện tại, sự kiện ngay trước đó, mục tiêu của nhân vật và thông tin liên quan..."></textarea></div>
+          </div>
+          <div class="knowledge-section-head"><div><h3>2. Character Bible · Hồ sơ nhân vật</h3><p>Chỉ điền điều đã được xác nhận trong game hoặc tài liệu dự án. Để trống trường chưa biết.</p></div></div>
+          <div class="knowledge-form-grid">
+            <div><label class="field-label" for="character-name">TÊN NHÂN VẬT *</label><input class="field" id="character-name" placeholder="Ví dụ: Olivia"></div>
+            <div><label class="field-label" for="character-aliases">BÍ DANH / TÊN KHÁC</label><input class="field" id="character-aliases" placeholder="Ví dụ: Công chúa Olivia"></div>
+            <div><label class="field-label" for="character-gender">GIỚI TÍNH (CHỈ KHI ĐÃ XÁC NHẬN)</label><input class="field" id="character-gender" placeholder="Nam / Nữ / khác / để trống nếu chưa rõ"></div>
+            <div><label class="field-label" for="character-role">THÂN PHẬN / VAI TRÒ</label><input class="field" id="character-role" placeholder="Ví dụ: công chúa, hiệp sĩ, chủ tiệm"></div>
+            <div><label class="field-label" for="character-self">CÁCH TỰ XƯNG</label><input class="field" id="character-self" placeholder="Ví dụ: ta, tôi, thần"></div>
+            <div><label class="field-label" for="character-style">GIỌNG / PHONG CÁCH</label><input class="field" id="character-style" placeholder="Ví dụ: lạnh lùng, lễ phép, cổ phong"></div>
+            <div class="full-span"><label class="field-label" for="character-notes">THÂN PHẬN / TÍNH CÁCH / DỮ KIỆN ĐÃ XÁC NHẬN</label><input class="field" id="character-notes" placeholder="Không ghi suy đoán. Ví dụ: dì của nhân vật X; nói năng điềm tĩnh."></div>
+          </div>
+          <div class="inline-actions"><button class="btn btn-outline" id="add-character" type="button">＋ Thêm nhân vật</button><span class="muted-small">Tối đa 80 hồ sơ được đưa vào prompt.</span></div>
+          <div id="character-list" class="knowledge-list"></div>
+          <div class="knowledge-section-head"><div><h3>3. Address Matrix · Ma trận xưng hô</h3><p>Quy định có hướng: người nói → người nghe. Ví dụ A tự xưng “ta”, gọi B là “ngươi”.</p></div></div>
+          <div class="knowledge-form-grid relation-grid">
+            <div><label class="field-label" for="relation-speaker">NGƯỜI NÓI *</label><input class="field" id="relation-speaker" placeholder="Tên đã tạo trong hồ sơ"></div>
+            <div><label class="field-label" for="relation-listener">NGƯỜI NGHE *</label><input class="field" id="relation-listener" placeholder="Tên đã tạo trong hồ sơ"></div>
+            <div><label class="field-label" for="relation-self">NGƯỜI NÓI TỰ XƯNG *</label><input class="field" id="relation-self" placeholder="Ta / tôi / thần..."></div>
+            <div><label class="field-label" for="relation-target">GỌI NGƯỜI NGHE *</label><input class="field" id="relation-target" placeholder="Ngươi / ngài / bệ hạ..."></div>
+            <div class="full-span"><label class="field-label" for="relation-note">ĐIỀU KIỆN / GHI CHÚ</label><input class="field" id="relation-note" placeholder="Ví dụ: Chỉ áp dụng khi nói riêng; khi trước triều đình dùng cách xưng hô khác."></div>
+          </div>
+          <div class="inline-actions"><button class="btn btn-outline" id="add-relation" type="button">＋ Thêm quy tắc xưng hô</button><span class="muted-small">Phải tạo hai nhân vật trước khi lập quan hệ.</span></div>
+          <div id="relation-list" class="knowledge-list"></div>
+          <div class="inline-actions knowledge-save"><button class="btn btn-primary" id="save-glossary">Lưu tri thức dự án</button><span id="glossary-status" class="muted-small">Tri thức được lưu cục bộ và đóng gói cùng bản Việt hóa; API key không được lưu.</span></div>
+        </div>
+      </section>
+
+
+      <section class="view" id="view-review">
+        <div class="subhero"><div class="section-index">BILINGUAL EDITOR / TRANSLATION MEMORY</div><h2>Biên tập song ngữ & bộ nhớ bản dịch</h2><p>Đối chiếu nguyên văn với bản tiếng Việt, sửa từng câu, duyệt thuật ngữ và chỉ tái sử dụng tự động những bản dịch đã được phê duyệt.</p></div>
+        <div class="review-stats">
+          <div class="stat-card"><div class="stat-label">TỔNG CÂU</div><div class="stat-value" id="review-stat-total">0</div><div class="stat-foot">Câu dịch trong dự án</div></div>
+          <div class="stat-card"><div class="stat-label">ĐÃ DUYỆT</div><div class="stat-value" id="review-stat-approved">0</div><div class="stat-foot">Được phép tái sử dụng</div></div>
+          <div class="stat-card"><div class="stat-label">BẢN NHÁP</div><div class="stat-value" id="review-stat-pending">0</div><div class="stat-foot">Chưa được duyệt</div></div>
+          <div class="stat-card"><div class="stat-label">MEMORY RECORDS</div><div class="stat-value" id="review-tm-count">0</div><div class="stat-foot">Lưu cục bộ trong IndexedDB</div></div>
+          <div class="stat-card"><div class="stat-label">REVIEWER CẦN XEM</div><div class="stat-value" id="review-stat-ai-flagged">0</div><div class="stat-foot">Cảnh báo từ model kiểm định</div></div>
+        </div>
+        <div class="panel review-panel">
+          <div class="panel-head"><div><div class="section-index">01 / SENTENCE REVIEW</div><h3>Trình biên tập song ngữ</h3><p>Chỉnh sửa bản dịch ở cột bên phải. Lưu nháp không kích hoạt tái sử dụng; nút Duyệt mới đưa câu vào Translation Memory.</p></div><span class="step-number">01</span></div>
+          <div class="review-toolbar">
+            <input id="review-search" class="field review-search" type="search" placeholder="Tìm câu, nhân vật, ID hoặc tệp...">
+            <select id="review-status-filter" class="field"><option value="all">Tất cả trạng thái</option><option value="draft">Bản nháp</option><option value="approved">Đã duyệt</option><option value="rejected">Từ chối</option><option value="failed">Lỗi dịch</option></select>
+            <select id="review-file-filter" class="field"><option value="all">Tất cả tệp</option></select>
+            <button class="btn btn-small btn-ghost" id="review-refresh">Làm mới</button>
+          </div>
+          <div class="review-table-wrap"><table class="review-table"><thead><tr><th>TRẠNG THÁI / NGUỒN</th><th>NGUYÊN VĂN & NGỮ CẢNH</th><th>BẢN DỊCH TIẾNG VIỆT</th><th>THAO TÁC</th></tr></thead><tbody id="review-table-body"><tr><td colspan="4" class="review-empty">Chưa có câu dịch để biên tập. Hãy quét và dịch game trước.</td></tr></tbody></table></div>
+          <div class="review-footer"><span id="review-page-label">0 / 0</span><div class="inline-actions"><button class="btn btn-small btn-ghost" id="review-prev" disabled>← Trước</button><button class="btn btn-small btn-ghost" id="review-next" disabled>Sau →</button></div></div>
+          <div class="review-bulk-actions"><div><button class="btn btn-outline" id="reviewer-review-visible">AI reviewer · kiểm tra 40 câu đang xem</button> <button class="btn btn-outline" id="review-save-visible" disabled>Lưu nháp đang hiển thị</button> <button class="btn btn-outline" id="review-approve-visible" disabled>Duyệt câu đang hiển thị</button></div><div><button class="btn btn-primary" id="review-apply-approved" disabled>Áp dụng bản đã duyệt vào đầu ra</button></div></div>
+          <div class="checkpoint-note" id="review-dirty-note">Không có thay đổi chờ áp dụng.</div>
+        </div>
+        <div class="panel review-panel review-memory-panel">
+          <div class="panel-head"><div><div class="section-index">02 / PERSISTENT TRANSLATION MEMORY</div><h3>Quản lý bộ nhớ bản dịch</h3><p>Memory được lưu trên máy, phân vùng theo dự án và ngữ cảnh. Chỉ approvedTarget mới được tự động sử dụng; bản nháp không thay thế bản đã duyệt.</p></div><span class="step-number">02</span></div>
+          <div class="review-memory-actions"><button class="btn btn-outline" id="review-export-memory">↓ Sao lưu Translation Memory JSON</button><button class="btn btn-outline" id="review-import-memory">↑ Khôi phục Translation Memory JSON</button><input type="file" id="review-import-memory-input" accept="application/json,.json" hidden></div>
+          <div class="notice-panel"><b>Quy tắc an toàn:</b> Translation Memory được khóa theo dự án, ngôn ngữ nguồn, chế độ dịch, thuật ngữ, hồ sơ nhân vật và bối cảnh. Không nhập memory của dự án khác. Duyệt câu là quyết định biên tập của người dùng, không phải chứng minh khoa học tuyệt đối rằng bản dịch không có lỗi.</div>
+        </div>
+      </section>
+
+      <section class="view" id="view-guide">
+        <div class="subhero"><div class="section-index">ENGINE SUPPORT / COMPATIBILITY</div><h2>Khả năng xử lý game</h2><p>Không có một bộ đọc chung giải mã được mọi định dạng nhị phân. Ứng dụng phân biệt rõ tệp văn bản xử lý trực tiếp và tài nguyên cần extractor chuyên dụng.</p></div>
+        <div class="panel support-panel"><h3>Hỗ trợ theo engine</h3><div class="support-table"><div class="support-row support-header"><span>ENGINE / ĐỊNH DẠNG</span><span>PHẠM VI XỬ LÝ</span><span>TRẠNG THÁI</span></div><div class="support-row"><b>RPG Maker MV / MZ</b><span>JSON trong data/ hoặc www/data/; hội thoại, lựa chọn, tên và mô tả cơ sở dữ liệu.</span><span class="tag tag-green">TRỰC TIẾP</span></div><div class="support-row"><b>Unity Localization</b><span>CSV/TSV, JSON, XML/RESX, PO, INI/Properties và YAML .asset chỉ trường m_Localized.</span><span class="tag tag-green">VĂN BẢN</span></div><div class="support-row"><b>Godot</b><span>CSV/TSV, PO, JSON, XML, TXT và các tệp localization văn bản.</span><span class="tag tag-green">VĂN BẢN</span></div><div class="support-row"><b>Unreal Engine</b><span>PO đã xuất; .locres/.pak cần trích xuất và đóng gói bằng công cụ chuyên dụng.</span><span class="tag tag-yellow">CÓ ĐIỀU KIỆN</span></div><div class="support-row"><b>Ren'Py</b><span>TXT/PO/JSON đã xuất; RPA/.rpyc archive hoặc bytecode cần extractor riêng.</span><span class="tag tag-yellow">CÓ ĐIỀU KIỆN</span></div><div class="support-row"><b>RPG Maker XP/VX/Ace</b><span>.rxdata/.rvdata/.rgssad/.rgss3a cần giải mã bằng công cụ tương thích phiên bản.</span><span class="tag tag-red">CẦN EXTRACTOR</span></div></div></div>
+        <div class="panel support-panel"><h3>Quy trình đề xuất</h3><ol class="workflow-list"><li>Quét thư mục game và xem engine/tệp được nhận diện.</li><li>Kiểm tra danh sách tệp trước khi dịch; bỏ chọn file không phải ngôn ngữ.</li><li>Cấu hình provider miễn phí, model và API key cá nhân.</li><li>Thêm glossary và ghi chú xưng hô nếu game có nhiều nhân vật.</li><li>Dịch và kiểm định ID, placeholder, số lượng mục.</li><li>Xuất ZIP, sao lưu game gốc và thử nghiệm trong game.</li></ol></div>
+        <div class="notice-panel"><b>Kiểm định đầu ra:</b> JSON/XML được parse lại; CSV/TSV kiểm tra cú pháp dấu ngoặc kép và PO kiểm tra cú pháp msgstr cơ bản trước khi lưu checkpoint. ZIP đầu ra kèm Quality Report và manifest SHA-256. <b>An toàn dữ liệu:</b> không nhập file exe, dll hoặc archive nhị phân vào bộ xử lý văn bản. Không dịch script, mã nguồn, ID, đường dẫn, tag định dạng hay chuỗi kỹ thuật. ZIP đầu ra chỉ chứa các file đã xử lý cùng báo cáo.</div>
+      </section>
+      <footer class="footer"><span>GAME AI VIỆT HÓA · PORTABLE PRO 1.3.8</span><span>Local app · Bilingual Editor · Translation Memory · Không ghi đè game nguồn</span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

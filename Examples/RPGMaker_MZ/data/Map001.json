@@ -1,0 +1,20 @@
+{
+  "displayName": "Silent Forest",
+  "events": [
+    {
+      "id": 1,
+      "name": "Forest Guide",
+      "pages": [
+        {
+          "list": [
+            { "code": 401, "indent": 0, "parameters": ["The forest has been quiet for three days."] },
+            { "code": 401, "indent": 0, "parameters": ["Something is watching us from the trees."] },
+            { "code": 102, "indent": 0, "parameters": [["I will investigate.", "We should leave."], 0, 0, 2, 0] },
+            { "code": 402, "indent": 0, "parameters": [0, "I will investigate."] },
+            { "code": 401, "indent": 1, "parameters": ["Stay close. Do not touch anything."] }
+          ]
+        }
+      ]
+    }
+  ]
+}

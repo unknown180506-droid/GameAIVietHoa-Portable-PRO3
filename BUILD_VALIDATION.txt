@@ -1,0 +1,30 @@
+BUILD VALIDATION — PORTABLE PRO 1.3.8
+====================================
+
+PASS IN CURRENT DEVELOPMENT ENVIRONMENT:
+- JavaScript syntax check: node --check www/app.js.
+- Offline translation-engine smoke suite: 133 assertions; no provider API calls.
+- Build configuration suite: tests/build-config-check.js validates Windows runner, .NET 10, artifact upload, tag release, self-contained win-x64 single-file settings, package verification and checksum generation.
+- Static HTML IDs are unique and static app.js element references exist (inherited from 1.3.7 validation).
+- Translation and review policies carried forward from 1.3.3–1.3.7.
+
+GITHUB ACTIONS BUILD FLOW:
+1. Checkout source on windows-latest.
+2. Install .NET 10 SDK and Node.js 22.
+3. Run JavaScript syntax, offline smoke and build-config tests.
+4. Publish Launcher/GameAIVietHoa.exe as self-contained win-x64 single-file.
+5. Verify EXE PE/MZ signature and size; assemble ZIP with server.ps1, www, Examples, docs and manifest.
+6. Reopen ZIP and verify required entries.
+7. Generate SHA256SUMS.txt for the ZIP and upload artifact.
+8. On exact tag v1.3.8, create GitHub Release and attach ZIP + checksum.
+
+NOT VERIFIED IN THIS ENVIRONMENT:
+- Windows PowerShell 5.1 behavior and actual .NET 10 win-x64 publish.
+- Actual EXE startup/shutdown on clean Windows 10/11 x64.
+- SmartScreen and antivirus behavior; executable is not Authenticode-signed.
+- Live provider API calls, billing, quota and model availability.
+- Interactive Chromium UI and IndexedDB behavior.
+- Real-world translation quality benchmark reviewed by qualified human editors.
+
+RELEASE STATUS:
+This ZIP is Source + Build and does not contain the compiled EXE. The EXE and final Portable ZIP are created by GitHub Actions after source is committed to a GitHub repository, or locally on Windows with .NET 10 SDK. The workflow_dispatch run uploads a 30-day artifact. Pushing tag v1.3.8 triggers a GitHub Release. End users of the final Portable ZIP do not need Python, Node.js or .NET runtime; Windows PowerShell 5.1 is integrated into Windows 10/11.
